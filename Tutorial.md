@@ -20,7 +20,7 @@ max_name_length = max(len(name) for name in boy_names + girl_names)
 print('The longest name in the dataset consists of {} characters'.format(max_name_length))
 ```
 
-Save this as "vectorizer.py" and run it. The program should print
+Save this as "lstm_tutorial.py" and run it. The program should print
 
 > `We have 541 boy names and 585 girl names`  
 > `Example names: "ARE" and "LEA"`  
