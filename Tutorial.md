@@ -16,19 +16,21 @@ boy_names = read_file_lines(os.path.join('data', 'norwegian_male_names.txt'))
 girl_names = read_file_lines(os.path.join('data', 'norwegian_female_names.txt'))
 
 print('We have {} boy names and {} girl names'.format(len(boy_names), len(girl_names)))
+print('Example names: "{}" and "{}"'.format(boy_names[40], girl_names[300]))
 
 max_name_length = max(len(name) for name in boy_names + girl_names)
-print('The longest name consists of {} characters'.format(max_name_length))
+print('The longest name in the dataset consists of {} characters'.format(max_name_length))
 ```
 
 Save this as "vectorizer.py" and run it. The program should print something like
 
 ```
 We have 541 boy names and 585 girl names
-Max name length: 11
+Example names: "ARE" and "LEA"
+The longest name consists of 11 characters
 ```
 
-Futher, let us look at the characters that are used in the dataset:
+Futher, let us find out which characters are used in the dataset:
 
 ```
 characters = set(''.join(boy_names)).union(set(''.join(girl_names)))
@@ -42,5 +44,54 @@ character_to_index = {
     character: index for index, character in enumerate(ordered_characters)
 }
 print(character_to_index)
+```
 
+Good! We have a list of names and a set of characters. We can now transform characters to "one-hot" vectors:
+
+```
+def vectorize_character(c):
+    vector = [0] * num_characters
+    character_index = character_to_index.get(c, None)
+    if character_index is not None:
+        vector[character_index] = 1
+    return vector
+
+print('The vector for character "B" looks like this:')
+vectorize_character('B')
+```
+
+Which would output
+> ```The vector for character "B" looks like this:```  
+> ```[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]```
+
+When vectorizing a string (a sequence of characters), we would get many such vectors. In fact, you can think of it as a 2D matrix. Let's write a function that turns a string into a list of character (one-hot) vectors:
+
+```
+def vectorize_string(s):
+    vectors = []
+    for c in s.upper():
+        vector = vectorize_character(c)
+        vectors.append(vector)
+    return vectors
+
+
+print('The matrix for "ARE" look like this:')
+example_string_vectorized = vectorize_string('ARE')
+for character_vector in example_string_vectorized:
+    print(character_vector)
+```
+
+Great! We can now vectorize all names in the dataset. But first, we need to add whitespace to the end of each name, so that all names have equal number of characters. This makes it easier to write code for training the LSTM model.
+
+```
+def preprocess_strings(strings):
+    # Right pad names so that all names are of equal length
+    return [s.ljust(max_name_length) for s in strings]
+
+
+padded_boy_names = preprocess_strings(boy_names)
+padded_girl_names = preprocess_strings(girl_names)
+
+print('Padded strings look like this:')
+print(padded_boy_names[40:42])
 ```
