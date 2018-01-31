@@ -46,7 +46,8 @@ print(character_to_index)
 
 > `We have 29 unique characters:`  
 > `['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'Å', 'Æ', 'Ø']`  
-> `{'R': 17, 'W': 22, 'O': 14, 'Y': 24, 'Q': 16, 'X': 23, 'S': 18, 'L': 11, 'Æ': 27, 'N': 13, 'F': 5, 'E': 4, 'G': 6, 'B': 1, 'V': 21, 'T': 19, 'K': 10, 'H': 7, 'I': 8, 'M': 12, 'Ø': 28, 'D': 3, 'Å': 26, 'U': 20, 'C': 2, 'J': 9, 'Z': 25, 'A': 0, 'P': 15}
+> `Here is a mapping from character to index:`
+> `{'R': 17, 'W': 22, 'O': 14, 'Y': 24, 'Q': 16, 'X': 23, 'S': 18, 'L': 11, 'Æ': 27, 'N': 13, 'F': 5, 'E': 4, 'G': 6, 'B': 1, 'V': 21, 'T': 19, 'K': 10, 'H': 7, 'I': 8, 'M': 12, 'Ø': 28, 'D': 3, 'Å': 26, 'U': 20, 'C': 2, 'J': 9, 'Z': 25, 'A': 0, 'P': 15}`
 
 
 Good! We have a list of names and a set of characters. We can now transform characters to "one-hot" vectors:
