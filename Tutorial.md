@@ -140,7 +140,7 @@ from keras.models import Sequential
 from keras.optimizers import RMSprop
 
 model = Sequential()
-model.add(LSTM(units=64, input_dim=num_characters, return_sequences=True))
+model.add(LSTM(units=64, input_shape=(None, num_characters), return_sequences=True))
 model.add(Activation('relu'))
 model.add(LSTM(units=64, input_dim=num_characters))
 model.add(Activation('relu'))
