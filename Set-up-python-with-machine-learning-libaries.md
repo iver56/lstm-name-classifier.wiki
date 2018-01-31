@@ -5,7 +5,7 @@ When Anaconda is installed, open "Anaconda Prompt" or any other terminal where y
 
 To install tensorflow and Keras, run the following commands:
 
-* `conda install scipy`
+* `conda install scipy h5py`
 * `pip install Keras==2.1.3 tensorflow==1.5.0`
 
 This may take a couple of minutes.
