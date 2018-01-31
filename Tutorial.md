@@ -107,7 +107,7 @@ print(padded_boy_names[40:42])
 > `Padded strings look like this:`  
 > <pre>['ARE        ', 'ARIAN      ']</pre>
 
-The final piece of data preprocessing is making
+In the last step of the data preprocessing, we will make two variables:
 
 * `X`: A list of input matrices (each matrix represents a padded name)
 * `Y`: A list of target values, where 0 means boy and 1 means girl
