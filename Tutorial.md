@@ -105,7 +105,7 @@ print(padded_boy_names[40:42])
 ```
 
 > `Padded strings look like this:`  
-> ```['ARE        ', 'ARIAN      ']```
+> <pre>['ARE        ', 'ARIAN      ']</pre>
 
 The final piece of data preprocessing is making
 
