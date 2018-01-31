@@ -105,4 +105,27 @@ print(padded_boy_names[40:42])
 ```
 
 > `Padded strings look like this:`  
-> `['ARE        ', 'ARIAN      ']`
+> ```['ARE        ', 'ARIAN      ']```
+
+The final piece of data preprocessing is making
+
+* `X`: A list of input matrices (each matrix represents a padded name)
+* `Y`: A list of target values, where 0 means boy and 1 means girl
+
+The LSTM model will learn to transform X into Y
+
+```
+boy_vectors = [vectorize_string(name) for name in padded_boy_names]
+girl_vectors = [vectorize_string(name) for name in padded_girl_names]
+
+x = boy_vectors + girl_vectors
+y = [0 for _ in boy_vectors] + [1 for _ in girl_vectors]
+
+num_examples = len(x)
+
+# Convert the data into numpy arrays, for efficient processing in the machine learning library
+import numpy as np
+
+x = np.array(x).reshape((num_examples, max_name_length, num_characters))
+y = np.array(y).reshape((num_examples, 1))
+```
