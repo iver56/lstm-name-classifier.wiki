@@ -167,7 +167,7 @@ print(model.summary())
 > `Non-trainable params: 0.0`  
 > `_________________________________________________________________`
 
-Finally, fit the model, evaluate how well it fit the training data and then save the model to a file:
+Finally, train the model, evaluate how well it fit the training data and then save the model to a file. This may take a couple of minutes.
 
 ```
 # Fit model
