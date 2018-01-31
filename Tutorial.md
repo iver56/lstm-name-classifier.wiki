@@ -35,7 +35,7 @@ characters = set(''.join(boy_names)).union(set(''.join(girl_names)))
 num_characters = len(characters)
 ordered_characters = sorted(list(characters))
 
-print('We have {} unique characters:'.format(num_characters))
+print('We have {} unique characters in the dataset:'.format(num_characters))
 print(ordered_characters)
 
 character_to_index = {
@@ -44,9 +44,9 @@ character_to_index = {
 print(character_to_index)
 ```
 
-> `We have 29 unique characters:`  
+> `We have 29 unique characters in the dataset:`  
 > `['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'Å', 'Æ', 'Ø']`  
-> `Here is a mapping from character to index:`
+> `Here is a mapping from character to index:`  
 > `{'R': 17, 'W': 22, 'O': 14, 'Y': 24, 'Q': 16, 'X': 23, 'S': 18, 'L': 11, 'Æ': 27, 'N': 13, 'F': 5, 'E': 4, 'G': 6, 'B': 1, 'V': 21, 'T': 19, 'K': 10, 'H': 7, 'I': 8, 'M': 12, 'Ø': 28, 'D': 3, 'Å': 26, 'U': 20, 'C': 2, 'J': 9, 'Z': 25, 'A': 0, 'P': 15}`
 
 
@@ -64,11 +64,10 @@ print('The vector for character "B" looks like this:')
 vectorize_character('B')
 ```
 
-Which would output
-> ```The vector for character "B" looks like this:```  
-> ```[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]```
+> `The vector for character "B" looks like this:`  
+> `[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
 
-When vectorizing a string (a sequence of characters), we would get many such vectors. In fact, you can think of it as a 2D matrix. Let's write a function that turns a string into a list of character (one-hot) vectors:
+When vectorizing a string (a sequence of characters), we would get many such vectors. In fact, you can think of the result as a 2D matrix. Let's write a function that turns a string into a list of one-hot vectors:
 
 ```
 def vectorize_string(s):
@@ -79,7 +78,7 @@ def vectorize_string(s):
     return vectors
 
 
-print('The matrix for "ARE" look like this:')
+print('"ARE" vectorized looks like this:')
 example_string_vectorized = vectorize_string('ARE')
 for character_vector in example_string_vectorized:
     print(character_vector)
@@ -99,3 +98,6 @@ padded_girl_names = preprocess_strings(girl_names)
 print('Padded strings look like this:')
 print(padded_boy_names[40:42])
 ```
+
+> `Padded strings look like this:`  
+> `['ARE        ', 'ARIAN      ']`
