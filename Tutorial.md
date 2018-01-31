@@ -129,3 +129,41 @@ import numpy as np
 x = np.array(x).reshape((num_examples, max_name_length, num_characters))
 y = np.array(y).reshape((num_examples, 1))
 ```
+
+Now for the deep learning part: Let's define the structure of the LSTM model. Two layers of 64 LSTM units each.
+
+```
+from keras.layers import Dense
+from keras.layers import LSTM
+from keras.layers.core import Activation
+from keras.models import Sequential
+from keras.optimizers import RMSprop
+
+model = Sequential()
+model.add(LSTM(units=64, input_dim=num_characters, return_sequences=True))
+model.add(Activation('relu'))
+model.add(LSTM(units=64, input_dim=num_characters))
+model.add(Activation('relu'))
+model.add(Dense(1, activation='sigmoid'))
+model.compile(loss='binary_crossentropy', optimizer=RMSprop(), metrics=['accuracy'])
+print(model.summary())
+```
+
+> `_________________________________________________________________`  
+> `Layer (type)                 Output Shape              Param #   `  
+> `=================================================================`  
+> `lstm_1 (LSTM)                (None, None, 64)          24064     `  
+> `_________________________________________________________________`  
+> `activation_1 (Activation)    (None, None, 64)          0         `  
+> `_________________________________________________________________`  
+> `lstm_2 (LSTM)                (None, 64)                33024     `  
+> `_________________________________________________________________`  
+> `activation_2 (Activation)    (None, 64)                0         `  
+> `_________________________________________________________________`  
+> `dense_1 (Dense)              (None, 1)                 65        `  
+> `=================================================================`  
+> `Total params: 57,153.0`  
+> `Trainable params: 57,153.0`  
+> `Non-trainable params: 0.0`  
+> `_________________________________________________________________`
+
