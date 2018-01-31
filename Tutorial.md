@@ -1,5 +1,3 @@
-# Tutorial
-
 ```
 import io
 import os
