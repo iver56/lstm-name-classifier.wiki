@@ -167,3 +167,15 @@ print(model.summary())
 > `Non-trainable params: 0.0`  
 > `_________________________________________________________________`
 
+Finally, fit the model, evaluate how well it fit the training data and then save the model to a file:
+
+```
+# Fit model
+model.fit(x, y, epochs=200, batch_size=128)
+
+# Final evaluation of the model
+scores = model.evaluate(x, y, verbose=0)
+print("Accuracy: %.2f%%" % (scores[1] * 100))
+
+model.save(os.path.join('data', 'name_model.h5'))
+```
