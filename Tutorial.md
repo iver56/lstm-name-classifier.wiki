@@ -18,7 +18,7 @@ girl_names = read_file_lines(os.path.join('data', 'norwegian_female_names.txt'))
 print('We have {} boy names and {} girl names'.format(len(boy_names), len(girl_names)))
 ```
 
-Save this as "vectorizer.py" and run it. The program should print something like "541 boy names, 585 girl names".
+Save this as "vectorizer.py" and run it. The program should print something like "We have 541 boy names and 585 girl names".
 
 Futher, let us look at the characters that are used in the dataset:
 
