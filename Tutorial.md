@@ -1,4 +1,4 @@
-# Step 1: Load the data
+# Tutorial
 
 ```
 import io
@@ -83,6 +83,11 @@ example_string_vectorized = vectorize_string('ARE')
 for character_vector in example_string_vectorized:
     print(character_vector)
 ```
+
+> `"ARE" vectorized looks like this:`  
+> `[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]`  
+> `[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]`  
+> `[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
 
 Great! We can now vectorize all names in the dataset. But first, we need to add whitespace to the end of each name, so that all names have equal number of characters. This makes it easier to write code for training the LSTM model.
 
