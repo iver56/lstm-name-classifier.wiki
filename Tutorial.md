@@ -62,8 +62,9 @@ def vectorize_character(c):
         vector[character_index] = 1
     return vector
 
+
 print('The vector for character "B" looks like this:')
-vectorize_character('B')
+print(vectorize_character('B'))
 ```
 
 > `The vector for character "B" looks like this:`  
