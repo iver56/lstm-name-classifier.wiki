@@ -26,7 +26,7 @@ Now try to run the program (`python lstm_tutorial.py`). If you have everything s
 
 > `We have 541 boy names and 585 girl names`  
 > `Example names: "ARE" and "LEA"`  
-> `The longest name consists of 11 characters`
+> `The longest name in the dataset consists of 11 characters`
 
 Futher, let us find out which characters are used in the dataset:
 
@@ -92,13 +92,13 @@ for character_vector in example_string_vectorized:
 Great! We can now vectorize all names in the dataset. But first, we need to add whitespace to the end of each name, so that all names have equal number of characters. This makes it easier to write code for training the LSTM model.
 
 ```
-def preprocess_strings(strings):
+def pad_strings(strings):
     # Right pad names so that all names are of equal length
     return [s.ljust(max_name_length) for s in strings]
 
 
-padded_boy_names = preprocess_strings(boy_names)
-padded_girl_names = preprocess_strings(girl_names)
+padded_boy_names = pad_strings(boy_names)
+padded_girl_names = pad_strings(girl_names)
 
 print('Padded strings look like this:')
 print(padded_boy_names[40:42])
@@ -133,16 +133,18 @@ y = np.array(y).reshape((num_examples, 1))
 Now for the deep learning part: Let's define the structure of the LSTM model. Two layers of 64 LSTM units each.
 
 ```
+# Import Keras
 from keras.layers import Dense
 from keras.layers import LSTM
 from keras.layers.core import Activation
 from keras.models import Sequential
 from keras.optimizers import RMSprop
 
+# Set up structure of the LSTM model
 model = Sequential()
 model.add(LSTM(units=64, input_shape=(None, num_characters), return_sequences=True))
 model.add(Activation('relu'))
-model.add(LSTM(units=64, input_dim=num_characters))
+model.add(LSTM(units=64))
 model.add(Activation('relu'))
 model.add(Dense(1, activation='sigmoid'))
 model.compile(loss='binary_crossentropy', optimizer=RMSprop(), metrics=['accuracy'])
@@ -167,17 +169,11 @@ print(model.summary())
 > `Non-trainable params: 0.0`  
 > `_________________________________________________________________`
 
-Finally, train the model, evaluate how well it fit the training data and then save the model to a file. This may take a couple of minutes.
+Train the model. This may take a couple of minutes.
 
 ```
-# Fit model
+# Train the model
 model.fit(x, y, epochs=200, batch_size=128)
-
-# Final evaluation of the model
-scores = model.evaluate(x, y, verbose=0)
-print("Accuracy: %.2f%%" % (scores[1] * 100))
-
-model.save(os.path.join('data', 'name_model.h5'))
 ```
 
 > (...)  
@@ -187,5 +183,32 @@ model.save(os.path.join('data', 'name_model.h5'))
 > `1126/1126 [==============================] - 0s 299us/step - loss: 0.6009 - acc: 0.6758`  
 > `Epoch 6/200`  
 > `1126/1126 [==============================] - 0s 345us/step - loss: 0.5875 - acc: 0.6963`  
-> (...)  
-> `Accuracy: 99.56%`
+> (...)
+
+Finally, you can use the model. Type in a name and see the output. Remember, 0 means boy and 1 means girl.
+```
+# Use the model for prediction
+while True:
+    new_string = input('Type a name: ')
+
+    if not new_string:
+        break
+
+    if len(new_string) > max_name_length:
+        new_string = new_string[:max_name_length]
+        print('Note: The string was truncated to {}'.format(new_string))
+
+    new_string = pad_strings([new_string])[0]
+    vectors = [vectorize_string(new_string)]
+
+    prediction = model.predict(np.array(vectors))
+    prediction = prediction[0][0]
+    print('Prediction: {:.2f}'.format(prediction))
+```
+
+> `Type a name: Hans`  
+> `Prediction: 0.00`  
+> `Type a name: Iben`  
+> `Prediction: 0.43`  
+> `Type a name: Helle`  
+> `Prediction: 1.00`
