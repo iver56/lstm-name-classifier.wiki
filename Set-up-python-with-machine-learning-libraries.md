@@ -11,3 +11,5 @@ To install tensorflow and Keras, run the following commands:
 This may take a couple of minutes.
 
 Check your installation by running `python -c "import keras"`. If no error appears, the installation should be fine. If it outputs "Using TensorFlow backend.", that's okay.
+
+When you're ready, move on to the [Tutorial](https://github.com/iver56/lstm-name-classifier/wiki/Tutorial)
