@@ -1,4 +1,4 @@
-Clone (or download) the (lstm-name-classifier)[https://github.com/iver56/lstm-name-classifier] repository so you have a local copy. Inside the `lstm-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in the following code for importing the dataset:
+Clone (or download) the [lstm-name-classifier](https://github.com/iver56/lstm-name-classifier) repository so you have a local copy. Inside the `lstm-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in the following code for importing the dataset:
 
 ```python
 import io
