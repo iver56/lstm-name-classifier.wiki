@@ -114,7 +114,7 @@ print(padded_boy_names[40:42])
 In the last step of the data preprocessing, we will make two variables:
 
 * `x`: A list of input matrices (each matrix represents a padded name)
-* `x`: A list of target values, where 0 means boy and 1 means girl
+* `y`: A list of target values, where 0 means boy and 1 means girl
 
 The LSTM model will learn to transform x to y
 
@@ -128,7 +128,7 @@ y = [0 for _ in boy_vectors] + [1 for _ in girl_vectors]
 num_examples = len(x)
 target_vector_size = 1  # the number of entries in each target vector
 
-# Convert the data into numpy arrays, because that is the format Keras expects
+# Convert the data to numpy arrays, because that is the format Keras expects
 import numpy as np
 
 x = np.array(x).reshape((num_examples, max_name_length, num_characters))
