@@ -1,6 +1,6 @@
 Clone the lstm-name-classifier repository so you have a local copy. Inside the `last-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in some code for importing the dataset that is a list of male and female names:
 
-```
+```python
 import io
 import os
 
@@ -30,7 +30,7 @@ Now try to run the program (`python lstm_tutorial.py`). If you have everything s
 
 Futher, let us find out which characters are used in the dataset:
 
-```
+```python
 characters = set(''.join(boy_names)).union(set(''.join(girl_names)))
 num_characters = len(characters)
 ordered_characters = sorted(list(characters))
@@ -52,7 +52,7 @@ print(character_to_index)
 
 Good! We have a list of names and a set of characters. We can now transform characters to "one-hot" vectors:
 
-```
+```python
 def vectorize_character(c):
     vector = [0] * num_characters
     character_index = character_to_index.get(c, None)
@@ -69,7 +69,7 @@ vectorize_character('B')
 
 When vectorizing a string (a sequence of characters), we would get many such vectors. In fact, you can think of the result as a 2D matrix. Let's write a function that turns a string into a list of one-hot vectors:
 
-```
+```python
 def vectorize_string(s):
     vectors = []
     for c in s.upper():
@@ -91,7 +91,7 @@ for character_vector in example_string_vectorized:
 
 Great! We can now vectorize all names in the dataset. But first, we need to add whitespace to the end of each name, so that all names have equal number of characters. This makes it easier to write code for training the LSTM model.
 
-```
+```python
 def pad_strings(strings):
     # Right pad names so that all names are of equal length
     return [s.ljust(max_name_length) for s in strings]
@@ -114,7 +114,7 @@ In the last step of the data preprocessing, we will make two variables:
 
 The LSTM model will learn to transform X into Y
 
-```
+```python
 boy_vectors = [vectorize_string(name) for name in padded_boy_names]
 girl_vectors = [vectorize_string(name) for name in padded_girl_names]
 
@@ -132,7 +132,7 @@ y = np.array(y).reshape((num_examples, 1))
 
 Now for the deep learning part: Let's define the structure of the LSTM model. Two layers of 64 LSTM units each.
 
-```
+```python
 # Import Keras
 from keras.layers import Dense
 from keras.layers import LSTM
@@ -171,7 +171,7 @@ print(model.summary())
 
 Train the model. This may take a couple of minutes.
 
-```
+```python
 # Train the model
 model.fit(x, y, epochs=200, batch_size=128)
 ```
@@ -186,7 +186,7 @@ model.fit(x, y, epochs=200, batch_size=128)
 > (...)
 
 Finally, you can use the model. Type in a name and see the output. Remember, 0 means boy and 1 means girl.
-```
+```python
 # Use the model for prediction
 while True:
     new_string = input('Type a name: ')
