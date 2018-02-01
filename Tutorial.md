@@ -223,3 +223,5 @@ while True:
 > `Prediction: 1.00`
 
 You can find all of the code presented in this tutorial in [tutorial.py](https://github.com/iver56/lstm-name-classifier/blob/master/tutorial.py)
+
+An alternative, less tutorial-friendly approach can be found in [train_lstm.py](https://github.com/iver56/lstm-name-classifier/blob/master/train_lstm.py) and [predict_lstm.py](https://github.com/iver56/lstm-name-classifier/blob/master/predict_lstm.py)
