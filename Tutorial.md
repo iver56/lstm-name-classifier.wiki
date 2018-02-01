@@ -1,3 +1,5 @@
+Clone the lstm-name-classifier repository so you have a local copy. Inside the `last-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in some code for importing the dataset that is a list of male and female names:
+
 ```
 import io
 import os
@@ -20,7 +22,7 @@ max_name_length = max(len(name) for name in boy_names + girl_names)
 print('The longest name in the dataset consists of {} characters'.format(max_name_length))
 ```
 
-Save this as "lstm_tutorial.py" and run it. The program should print
+Now try to run the program (`python lstm_tutorial.py`). If you have everything set up correctly, it should print
 
 > `We have 541 boy names and 585 girl names`  
 > `Example names: "ARE" and "LEA"`  
