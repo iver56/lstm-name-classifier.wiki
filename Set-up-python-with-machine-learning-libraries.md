@@ -1,4 +1,4 @@
-Downloading and installing data science-related python packages manually can be hard and tedious. Anaconda to the rescue! It's basically a bundle that includes python and a number of common python dependencies. Download and install it if you don't have it:
+Downloading and installing data science-related python packages manually can be hard and tedious. Anaconda to the rescue! It's basically a bundle that includes python and a number of common python dependencies. Download and install it if you don't have it (you should get the Python 3.6 version):
 https://www.anaconda.com/download/
 
 When Anaconda is installed, open "Anaconda Prompt" or any other terminal where you have `conda` available now.
