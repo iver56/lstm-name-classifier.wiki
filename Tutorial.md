@@ -1,4 +1,4 @@
-Clone the lstm-name-classifier repository so you have a local copy. Inside the `last-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in some code for importing the dataset that is a list of male and female names:
+Clone the lstm-name-classifier repository so you have a local copy. Inside the `last-name-classifier` folder, create a file called `lstm_tutorial.py` and paste in the following code for importing the dataset:
 
 ```python
 import io
