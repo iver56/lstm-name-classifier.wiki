@@ -30,7 +30,7 @@ Now try to run the program (`python lstm_tutorial.py`). If you have everything s
 > `Example names: "ARE" and "LEA"`  
 > `The longest name in the dataset consists of 11 characters`
 
-Futher, let us find out which characters are used in the dataset:
+Futher, let us find out which characters are used in the dataset. Add the following code to your `lstm_tutorial.py`:
 
 ```python
 characters = set(''.join(boy_names)).union(set(''.join(girl_names)))
