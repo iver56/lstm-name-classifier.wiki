@@ -1,1 +1,2 @@
-Welcome to the lstm-name-classifier wiki!
+* [Setup](../Set-up-python-with-machine-learning-libraries)
+* [Tutorial](../Tutorial)
