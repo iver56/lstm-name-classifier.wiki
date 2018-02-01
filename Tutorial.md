@@ -43,6 +43,7 @@ print(ordered_characters)
 character_to_index = {
     character: index for index, character in enumerate(ordered_characters)
 }
+print('Here is a mapping from character to index:')
 print(character_to_index)
 ```
 
