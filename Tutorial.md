@@ -28,7 +28,7 @@ Now try to run the program (`python lstm_tutorial.py`). If you have everything s
 
 > `We have 541 boy names and 585 girl names`  
 > `Example names: "ARE" and "LEA"`  
-> `The longest name in the dataset consists of 11 characters`
+> `The longest name in the dataset has 11 characters`
 
 Futher, let us find out which characters are used in the dataset. Add the following code to your `lstm_tutorial.py`:
 
